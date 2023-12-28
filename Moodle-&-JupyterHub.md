@@ -150,8 +150,8 @@ c.JupyterHub.services = [
 - It is not intended to be used on MS Windows. It has not been tested.
 - It is intended to be used mainly in a Linux + on-premise environment.
 
-### [**LTIContainerSpawner**](https://github.com/jupyter-fumihax/lticontainerspawner) (Spawne module on JupyterHub)
-- https://github.com/moodle-fumihax/mod_lticontainer/wiki
+### [**LTIContainerSpawner**](https://github.com/jupyter-fumihax/lticontainerspawner) (Spawner module on JupyterHub)
+- [Wiki](https://github.com/moodle-fumihax/mod_lticontainer/wiki)
 
 #### Install
 ```plaintext
@@ -190,7 +190,7 @@ c.JupyterHub.services = [
 ```
 
 ### [mod_lticontainer](https://github.com/moodle-fumihax/mod_lticontainer) (Moodle module)
-- https://github.com/moodle-fumihax/mod_lticontainer/wiki
+- [Wiki](https://github.com/moodle-fumihax/mod_lticontainer/wiki)
 
 ```
 # cd [Moodle Path]/mod
@@ -243,6 +243,7 @@ It is also possible to use a regular container image, but in that case, extensio
     - Example：```!tocsv 1-1.ipynb```
    
 ### [Ltictr_Proxy](https://github.com/jupyter-fumihax/lticontainerspawner/wiki/Ltictr_Proxy) (optional).
+- Included in [**LTIContainerSpawner**](https://github.com/jupyter-fumihax/lticontainerspawner).
 - Collects the user's learning status data.
 - Required when using Charts function with [**mod_lticontainer**](https://github.com/moodle-fumihax/mod_lticontainer).
 - Reverse proxy that replaces configurable-http-proxy on JupyterHub.
