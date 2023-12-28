@@ -1,6 +1,6 @@
 # **LTIConatinerSpawner**
 
-# Overview
+## Overview
 - When logging in from **Moodle(LMS)** to **JupyterHub** using **LTI**, passing some **LTI custom parameters** to control **JupyterHub**.
 - In addition, use environment variables from **JupyterHub** to **control containers** of Docker/Podman.
 -  This makes it possible to dynamically change the configuration (mounted directory or launched Jupyter container image) **without restarting the JupyterHub for each LTI configuration, and to provide users with various Jupyter environments flexibly**.
@@ -14,11 +14,11 @@
     - [**mod_lticontainer**](https://gitlab.nsl.tuis.ac.jp/iseki/mod_lticontainer/-/wikis/mod_lticontainer)
     -  [**LTIContainerSpawner**](md/LTIContainerSpawner) 
 
-<img src="uploads/4e7947c00da7af25c11cb90d2e53c86d/LTICTR.png" width="65%">
+<img src="https://github.com/moodle-fumihax/mod_lticontainer/assets/95947474/4e4348d6-5145-44a0-90d1-5a6f434862fc" width="65%">
 
 - Note: Since **the xmlrpc functionality was removed** from the core in Moodle 4.1.5, **REST** is now used for communication from ltictr_proxy to Moodle.
 
-# Functions
+## Functions
 - The following functions can be configured for each external tool (LTI setting) in the course. (Multiple simultaneous settings can be made for the same JupyterHub host.)
     - Separation of teachers and students.(LTIContainerSpawner)
     - Flexible mounting of volumes per user and setting of access permissions (teacher and student). (mod_lticontainer + LTIContainerSpawner)
@@ -40,8 +40,8 @@
     - Real-time confirmation and visualization of users' learning status. (Ltictr_Proxy + Moodle)
 
 
-# Install and Execution
-## Install 
+## Install and Execution
+### Install 
 ```plaintext
 # git clone https://gitlab.nsl.tuis.ac.jp/iseki/lticontainerspawner.git
 # cd lticontainerspawner
@@ -58,16 +58,16 @@
         time_format
 ```
 
-## Execution
+### Execution
 ```
 # vi /usr/lib/systemd/system/jupyterhub.service
 # systemctl enable jupyterhub.service
 # systemctl start  jupyterhub.service
 ```
 
-# Settings
-## Main settings
-### jupyterhub_lticontainer_config.py
+## Settings
+### Main settings
+#### jupyterhub_lticontainer_config.py
 - **my_ip_addr**
     - Specify the IP address of the host. localhost (127.0.0.1) cannot be used.
 - **ltiauth_consumer_key, ltiauth_secret_key**
@@ -81,7 +81,7 @@
 - **time_zone, time_format**
     - Specify the Time Zone of our country (or state).
 
-### lticontainerspawner_config.py
+#### lticontainerspawner_config.py
 - Available by default.
 - **projects_dir, works_dir**
     - A variable to specify the user's Jupyter directory.
@@ -91,8 +91,8 @@
     - Almost no changes are needed, but **GRANT_SUDO** should be set according to the situation.
         - **GRANT_SUDO** : If set to 'yes', the sudo command can be used in the container.
 
-## LTI 
-### Processable LTI custom parameters
+### LTI 
+#### Processable LTI custom parameters
 - **lms_user**
 - **lms_teacher**
 - **lms_image**
@@ -110,7 +110,7 @@
     - (lms_option)
 * See [**mod_lticontainer**](https://gitlab.nsl.tuis.ac.jp/iseki/mod_lticontainer/-/wikis/mod_lticontainer) for details of each parameter.
 
-# Available container images
+## Available container images
 It is also possible to use a regular container image, but in that case, extensions will not be available.
 ### no GPU
 - www.nsl.tuis.ac.jp:5000/jupyterhub-ltictr/base-notebook (Python)
@@ -135,7 +135,7 @@ It is also possible to use a regular container image, but in that case, extensio
 # docker pull www.nsl.tuis.ac.jp:5000/jupyterhub-ltictr/singleuser   
 ```
 
-# Extended commands (the following commands can be used in the above images).
+## Extended commands (the following commands can be used in the above images).
 ### For User (Student)
 - **submit**
     - If there is only one Submit Volume, files on the current drive are automatically copied to the Submit Volume (directories are not copied).
