@@ -1,10 +1,8 @@
 ## 概要
 - **Moodle(LMS)** から **LTI**を利用して **JupyterHub** にSSOする際に，幾つかの **LTIカスタムパラメータ**を渡し**JupyterHub を制御する**．
 - さらに **JupyterHub** から**環境変数**を使用して，**コンテナ（Docker/Podman）を制御する**．
-
 * Moodle側で LTIカスタムパラメータの設定補助を行うモジュールが [**mod_lticontainer**](https://github.com/moodle-fumihax/mod_lticontainer/wiki/mod_lticontainer-(J))
 * JupyterHub側で LTIカスタムパラメータを処理し，コンテナの制御を行うのが **LTIContainerSpawner**
-
 - 追加参照 Wiki
   - [**Moodle + JupyterHub**](https://github.com/jupyter-fumihax/lticontainerspawner/wiki/Moodle-&-JupyterHub-(J))
   - [**mod_lticontainer**](https://github.com/moodle-fumihax/mod_lticontainer/wiki/mod_lticontainer-(J))
