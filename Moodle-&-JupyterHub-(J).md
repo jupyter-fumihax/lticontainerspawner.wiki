@@ -178,7 +178,7 @@ c.JupyterHub.services = [
 ### [**LTIContainerSpawner**](https://github.com/jupyter-fumihax/lticontainerspawner) （JupyterHub のSpawner モジュール）
 - https://github.com/moodle-fumihax/mod_lticontainer/wiki/mod_lticontainer-(J)
 
-### インストール
+#### インストール
 ```plaintext
 # git clone https://github.com/jupyter-fumihax/lticontainerspawner.git
 # cd lticontainerspawner
@@ -195,9 +195,9 @@ c.JupyterHub.services = [
   * /usr/lib/systemd/system/podman.socket（Podman Socket の起動ファイル）
   * /usr/local/bin/ltictr_proxy_server（Ltictr_Proxy 本体）
   * /usr/local/bin/ltictr_api_server （Ltictr_Proxy 用 APIサーバ本体）
+  * /usr/local/bin/unlock_podman_containers
 
-### 設定
-
+#### 設定
 ```plaintext
 # vi /usr/local/etc/jupyterhub_lticontainer_config.py
    最低限 my_ip_addr, ltiauth_consumer_key, ltiauth_secret_key, 
@@ -207,12 +207,12 @@ c.JupyterHub.services = [
 # systemctl enable jupyterhub.service
 ```
 
-### 起動
+#### 起動
 ```plaintext
 # systemctl start  jupyterhub.service
 ```
 
-## [mod_lticontainer](https://github.com/moodle-fumihax/mod_lticontainer) (サポート用Moodle モジュール)
+### [mod_lticontainer](https://github.com/moodle-fumihax/mod_lticontainer) (サポート用Moodle モジュール)
 - https://github.com/moodle-fumihax/mod_lticontainer/wiki/mod_lticontainer-(J)
 
 ```plaintext
