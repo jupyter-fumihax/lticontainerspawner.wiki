@@ -264,11 +264,11 @@ proxy_api_url = 'http://localhost:8001'
 proxy_api_token = "ABCDEFG"     # Match the token setting of ltictr_proxy (LTICTR_API_Token)
 ```
 
-## Troubleshooting
+### Troubleshooting
 
-### A user's account suddenly becomes unavailable due to a server error (**500:Internal Server Error**)
+#### A user's account suddenly becomes unavailable due to a server error (**500:Internal Server Error**)
 - Select the "**JupyterHub User**" tab of Moodle's lticontainer module and delete the user. The user can also be deleted by an ordinary user.
 
-### "The web server process does not have write access to its own home directory. Please check the permissions" error message on the Moodle.
+#### "The web server process does not have write access to its own home directory. Please check the permissions" error message on the Moodle.
 * The owner of the document root has been changed on the server running Moodle, e.g. by an automatic update.
 * Change the owner and group of the document root to the effective user and execution group of the WWW server.
