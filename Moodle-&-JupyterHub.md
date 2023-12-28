@@ -248,7 +248,6 @@ It is also possible to use a regular container image, but in that case, extensio
 - It sits between Moodle and JupyterHub, parses the WebSocket data, and throws the data to Moodle in the form of ~~XML-RPC~~ REST.
     - Moodle will then use **Web services** to receive this data and store it in a DB.
     - The token issued by Moodle will need to be set in the Ltictr_Proxy configuration file.
-
 - Example of Execution
 ```plaintext
 # vi /usr/local/etc/ltictr_proxy.conf
