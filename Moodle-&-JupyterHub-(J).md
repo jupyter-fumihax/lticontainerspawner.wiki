@@ -308,9 +308,9 @@ proxy_api_token     = "ABCDEFG"                 # Sltictr_proxy.conf のトー�
 
 ## トラブルシューティング
 
-### あるユーザのアカウントが突然サーバエラー (500:Internal Server Error) で使用できなくなった．
+#### あるユーザのアカウントが突然サーバエラー (500:Internal Server Error) で使用できなくなった．
 * Moodleの lticontainerモジュール の **JupyterHub User** タブを選択し，該当ユーザを削除する．一般ユーザでも操作可能．
 
-### Moodle 上で "The web server process does not have write access to its own home directory. Please check the permissions" のエラーメッセージが表示された．
+#### Moodle 上で "The web server process does not have write access to its own home directory. Please check the permissions" のエラーメッセージが表示された．
 * Moodle が動いているサーバで，自動更新などによりドキュメントルートの所有者が変更された．
 * ドキュメントルートの所有者および所有グループをWWWサーバの実効ユーザおよび実行グループに変更する．
