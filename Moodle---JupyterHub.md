@@ -1,6 +1,4 @@
-# Index
-[[_TOC_]]
-# Overview
+## Overview
 - When logging in from **Moodle(LMS)** to **JupyterHub** using **LTI**, passing some **LTI custom parameters** to control **JupyterHub**.
 - In addition, use environment variables from **JupyterHub** to **control containers** of Docker/Podman.
 -  This makes it possible to dynamically change the configuration (mounted directory or launched Jupyter container image) **without restarting the JupyterHub for each LTI configuration, and to provide users with various Jupyter environments flexibly**.
@@ -18,7 +16,7 @@
 
 - Note: Since **the xmlrpc functionality was removed** from the core in Moodle 4.1.5, **REST** is now used for communication from ltictr_proxy to Moodle.
 
-# Functions
+## Functions
 - The following functions can be configured for each external tool (LTI setting) in the course. (Multiple simultaneous settings can be made for the same JupyterHub host.)
     - Separation of teachers and students.(LTIContainerSpawner)
     - Flexible mounting of volumes per user and setting of access permissions (teacher and student). (mod_lticontainer + LTIContainerSpawner)
@@ -39,9 +37,9 @@
 * Option
     - Real-time confirmation and visualization of users' learning status. (Ltictr_Proxy + Moodle)
  
-# Overview of each system
-## Prerequisite known systems (detailed installation instructions omitted)
-### Moodle
+## Overview of each system
+### Prerequisite known systems (detailed installation instructions omitted)
+#### Moodle
 - **v3.9.1** and later
   - If the version supports LTI, it will work with v3.9.0 or lower.
   - However, for v3.9.0 or lower, you need to convert **instructorcustomparameters** columns to **longtext** by the following command.
@@ -51,10 +49,10 @@
 - Use external tools (LTI) and Web services (~~XML-RPC~~ REST) (optional). 
 - At least **docker-ce-cli/docker-cli** or **podman-remote** must be installed on the Moodle host.
 
-### Container System
+#### Container System
 - **Docker** or **Podman** can be used
 
-### JupyterHub
+#### JupyterHub
 
 ```plaintext
 # pip3 install --upgrade pip
@@ -68,7 +66,7 @@
 - **DockerSpawner**
     - It is usually installed with JupyterHub.
 
-### NSS (User Information)
+#### NSS (User Information)
 - **If you do not need to synchronize user information on the JupyterHub host, you do not need to do this setting.**
     - The user ID and group ID will be assigned based on the LMS (Moodle) ID. The group will be **others**.
 
@@ -76,7 +74,7 @@
     * It is necessary to get user information (in /etc/passwd format) by **getent passwd** command. (and /etc/group information)
 * If the user information is not local, you can use **LDAP** as with Moodle hosts, and you can also use **altfiles**.
 
-#### altfiles 
+##### altfiles 
 - Module for NSS to obtain user information from files other than /etc/passwd and /etc/group.
 - The location of the file is specified at compile time.
 
@@ -97,7 +95,7 @@
 passwd: files altfiles
 group:  files altfiles
 ```
-### LTI Authenticator
+#### LTI Authenticator
 - JupyterHub authentication module for SSO from Moodle to JupyterHub (Moodle will use an external service to connect)
     - Various data (LTI custom parameters, etc.) can be received at the JupyterHub side during SSO.
 - v1.0.0 required a patch to work with Moodle, v1.2.0 (9/2/2021) does not require a patch.
@@ -118,10 +116,10 @@ c.LTI11Authenticator.consumers = {
 }
 c.LTI11Authenticator.username_key = 'ext_user_username'
 ```
-### Culler (optional).
+#### Culler (optional).
 - Function to delete remobved docker/podman containers.
 - There are many different types. For this system, we recommend the following.
-#### cull_idle_servers.py
+##### cull_idle_servers.py
 - https://github.com/jupyterhub/jupyterhub/tree/a6b7e303df03865d6420f6bccdf627b39f1d0dc1/examples/cull-idle
 ```plaintext
 # pip install pycurl
@@ -147,15 +145,15 @@ c.JupyterHub.services = [
 ]
 ```
 ----------------
-## Our expansions (additional features)
+### Our expansions (additional features)
 - See the link for details.
 - It is not intended to be used on MS Windows. It has not been tested.
 - It is intended to be used mainly in a Linux + on-premise environment.
 
-### [**LTIContainerSpawner**](md/LTIContainerSpawner) (Spawne module on JupyterHub)
+#### [**LTIContainerSpawner**](md/LTIContainerSpawner) (Spawne module on JupyterHub)
 - https://gitlab.nsl.tuis.ac.jp/iseki/lticontainerspawner
 
-#### Install
+##### Install
 ```plaintext
 # git clone https://gitlab.nsl.tuis.ac.jp/iseki/lticontainerspawner.git
 # cd lticontainerspawner
@@ -173,7 +171,7 @@ c.JupyterHub.services = [
   * /usr/local/bin/ltictr_proxy_server
   * /usr/local/bin/ltictr_api_server
 
-#### Configurations
+##### Configurations
 ```plaintext
 # vi /usr/local/etc/jupyterhub_lticontainer_config.py
    Set the minimum my_ip_addr, ltiauth_consumer_key, ltiauth_secret_key, 
@@ -183,13 +181,13 @@ c.JupyterHub.services = [
 # systemctl enable jupyterhub.service
 ```
 
-#### Execution
+##### Execution
 
 ```plaintext
 # systemctl start  jupyterhub.service
 ```
 
-## [mod_lticontainer](https://gitlab.nsl.tuis.ac.jp/iseki/mod_lticontainer/-/wikis/mod_lticontainer) (Moodle module)
+### [mod_lticontainer](https://gitlab.nsl.tuis.ac.jp/iseki/mod_lticontainer/-/wikis/mod_lticontainer) (Moodle module)
 - https://gitlab.nsl.tuis.ac.jp/iseki/mod_lticontainer
 
 ```
@@ -200,7 +198,7 @@ c.JupyterHub.services = [
 Log in to Moodle as admin user
 ```
 
-## Available container images
+### Available container images
 It is also possible to use a regular container image, but in that case, extensions will not be available.
 #### no GPU
 - www.nsl.tuis.ac.jp:5000/jupyterhub-ltictr/base-notebook (Python)
@@ -225,7 +223,7 @@ It is also possible to use a regular container image, but in that case, extensio
 # docker pull www.nsl.tuis.ac.jp:5000/jupyterhub-ltictr/singleuser   
 ```
 
-## Extended commands (the following commands can be used in the above images).
+### Extended commands (the following commands can be used in the above images).
 #### For User (Student)
 - **submit**
     - If there is only one Submit Volume, files on the current drive are automatically copied to the Submit Volume (directories are not copied).
@@ -242,7 +240,7 @@ It is also possible to use a regular container image, but in that case, extensio
     - Usage (from the console): ```!tocsv base_filename```
     - Example：```!tocsv 1-1.ipynb```
    
-## [Ltictr_Proxy](md/ltictr_proxy) (optional).
+### [Ltictr_Proxy](md/ltictr_proxy) (optional).
 - Collects the user's learning status data.
 - Required when using Charts function with [**mod_lticontainer**](https://gitlab.nsl.tuis.ac.jp/iseki/mod_lticontainer).
 - Reverse proxy that replaces configurable-http-proxy on JupyterHub.
@@ -266,7 +264,7 @@ proxy_api_url = 'http://localhost:8001'
 proxy_api_token = "ABCDEFG"     # Match the token setting of ltictr_proxy (LTICTR_API_Token)
 ```
 
-# Troubleshooting
+## Troubleshooting
 
 ### A user's account suddenly becomes unavailable due to a server error (**500:Internal Server Error**)
 - Select the "**JupyterHub User**" tab of Moodle's lticontainer module and delete the user. The user can also be deleted by an ordinary user.
