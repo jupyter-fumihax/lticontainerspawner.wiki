@@ -3,9 +3,9 @@
 - In addition, use environment variables from **JupyterHub** to **control containers** of Docker/Podman.
 -  This makes it possible to dynamically change the configuration (mounted directory or launched Jupyter container image) **without restarting the JupyterHub for each LTI configuration, and to provide users with various Jupyter environments flexibly**.
 
-* The module that assists in setting LTI custom parameters on the Moodle side is [**mod_lticontainer**](https://github.com/moodle-fumihax/mod_lticontainer/wiki)
-    * The name of **mod_ltids** has been changed to [**mod_lticontainer**](https://github.com/moodle-fumihax/mod_lticontainer/wiki) with the official release.
-* [**LTIContainerSpawner**](https://github.com/jupyter-fumihax/lticontainerspawner/wiki) is to process LTI custom parameters on the JupyterHub side and to control the container
+* The module that assists in setting LTI custom parameters on the Moodle side is [**mod_lticontainer**](https://github.com/moodle-fumihax/mod_lticontainer)
+    * The name of **mod_ltids** has been changed to [**mod_lticontainer**](https://github.com/moodle-fumihax/mod_lticontainer) with the official release.
+* [**LTIContainerSpawner**](https://github.com/jupyter-fumihax/lticontainerspawner) is to process LTI custom parameters on the JupyterHub side and to control the container
 * The **start.sh** shell script controls the container startup.
 
 - Additional Reference Wiki
