@@ -10,7 +10,8 @@
 
 - Additional Reference Wiki
     - [**mod_lticontainer**](https://github.com/moodle-fumihax/mod_lticontainer/wiki)
-    -  [**LTIContainerSpawner**](md/LTIContainerSpawner) 
+    - [**LTIContainerSpawner**](https://github.com/moodle-fumihax/mod_lticontainer/wiki) 
+
 
 <img src="https://github.com/moodle-fumihax/mod_lticontainer/assets/95947474/4e4348d6-5145-44a0-90d1-5a6f434862fc" width="65%">
 
