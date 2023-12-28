@@ -151,7 +151,7 @@ c.JupyterHub.services = [
 - It is not intended to be used on MS Windows. It has not been tested.
 - It is intended to be used mainly in a Linux + on-premise environment.
 
-#### [**LTIContainerSpawner**](md/LTIContainerSpawner) (Spawne module on JupyterHub)
+#### [**LTIContainerSpawner**](https://github.com/jupyter-fumihax/lticontainerspawner) (Spawne module on JupyterHub)
 - https://github.com/moodle-fumihax/mod_lticontainer/wiki
 
 ##### Install
