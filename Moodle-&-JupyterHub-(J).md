@@ -175,14 +175,12 @@ c.JupyterHub.services = [
 - MS Windows での使用は想定していない．検証も行っていない．
 - 主に Linux + オンプレミス環境での使用を想定している．
 
-### [**LTIContainerSpawner**](./md/LTIContainerSpawner(J)) （JupyterHub のSpawner モジュール）
-
-- https://gitlab.nsl.tuis.ac.jp/iseki/lticontainerspawner
+### [**LTIContainerSpawner**](https://github.com/jupyter-fumihax/lticontainerspawner) （JupyterHub のSpawner モジュール）
+- https://github.com/moodle-fumihax/mod_lticontainer/wiki/mod_lticontainer-(J)
 
 ### インストール
-
 ```plaintext
-# git clone https://gitlab.nsl.tuis.ac.jp/iseki/lticontainerspawner.git
+# git clone https://github.com/jupyter-fumihax/lticontainerspawner.git
 # cd lticontainerspawner
 # make install 
 ```
@@ -210,20 +208,19 @@ c.JupyterHub.services = [
 ```
 
 ### 起動
-
 ```plaintext
 # systemctl start  jupyterhub.service
 ```
 
-## [mod_lticontainer](https://gitlab.nsl.tuis.ac.jp/iseki/mod_lticontainer/-/wikis/mod_lticontainer-(J)) (サポート用Moodle モジュール)
-
-- https://gitlab.nsl.tuis.ac.jp/iseki/mod_lticontainer
+## [mod_lticontainer](https://github.com/moodle-fumihax/mod_lticontainer) (サポート用Moodle モジュール)
+- https://github.com/moodle-fumihax/mod_lticontainer/wiki/mod_lticontainer-(J)
 
 ```plaintext
 # cd [Moodle Path]/mod
-# git clone https://gitlab.nsl.tuis.ac.jp/iseki/mod_lticontainer.git
+# git clone https://github.com/moodle-fumihax/mod_lticontainer.git
 # mv mod_lticontainer lticontainer
 # chown -R [wwwサーバの実効ユーザ].[wwwサーバの実効グループ] lticontainer
+
 adminユーザで Moodleにログインする
 ```
 
@@ -276,10 +273,9 @@ adminユーザで Moodleにログインする
   - 使い方（コンソールから）：`!tocsv base_filename`
   - 例：`!tocsv 1-1.ipynb`
 
-### [Ltictr_Proxy](md/ltictr_proxy(J)) (オプション)
-
+### [Ltictr_Proxy](https://github.com/jupyter-fumihax/lticontainerspawner/wiki/Ltictr_Proxy-(J)) (オプション)
 - ユーザの学習状況のデータを収集する．
-- [**mod_lticontainer**](https://gitlab.nsl.tuis.ac.jp/iseki/mod_lticontainer) で Charts機能を使用する場合に必要．
+- [**mod_lticontainer**](https://github.com/moodle-fumihax/mod_lticontainer) で Charts機能を使用する場合に必要．
 - JupyterHub の configurable-http-proxy の代わりとなるリバースプロキシ
 - configurable-http-proxy との併用も可能．
 - Moodle と JupyterHub に間に設置し，WebSocketのデータを解析して Moodle に~~XML-RPC~~ REST経由でデータを投げる．
@@ -288,7 +284,6 @@ adminユーザで Moodleにログインする
 
 
 * 起動例
-
 ```plaintext
 # vi /usr/local/etc/ltictr_proxy.conf
 # vi /usr/lib/systemd/system/ltictr_proxy.service
