@@ -7,7 +7,7 @@
 
 * The module that assists in setting LTI custom parameters on the Moodle side is [**mod_lticontainer**](https://github.com/moodle-fumihax/mod_lticontainer/wiki)
 
-* [**LTIContainerSpawner**](https://github.com/jupyter-fumihax/lticontainerspawner/wiki/LTIContainerSpawner) is to process LTI custom parameters on the JupyterHub side and to control the container
+* **LTIContainerSpawner** is to process LTI custom parameters on the JupyterHub side and to control the container
 * The **start.sh** shell script controls the container startup.
 
 - Additional Reference Wiki
