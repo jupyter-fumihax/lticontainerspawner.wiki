@@ -1,10 +1,15 @@
 ## 概要
+- **Moodle(LMS)** から **LTI**を利用して **JupyterHub** にSSOする際に，幾つかの **LTIカスタムパラメータ**を渡し**JupyterHub を制御する**．
+- さらに **JupyterHub** から**環境変数**を使用して，**コンテナ（Docker/Podman）を制御する**．
+- これにより **LTI設定毎にJupyterHubを再起動させること無く，動的に設定（マウントするディレクトリや起動するJupyterコンテナイメージ）を変更することが可能となり，様々なJupyter環境を柔軟にユーザに提供することが可能となる．**
 
-- [**LTIContainerSpawner**](https://gitlab.nsl.tuis.ac.jp/iseki/lticontainerspawner) は **Moodle(LMS)** から渡される **LTIカスタムパラメータ** を使用して，**JupyterHub** を制御する．
-- さらに環境変数を使用して，コンテナ（Docker/Podman）を制御する．
+* Moodle側で LTIカスタムパラメータの設定補助を行うモジュールが [**mod_lticontainer**](https://github.com/moodle-fumihax/mod_lticontainer/wiki/mod_lticontainer-(J))
+* JupyterHub側で LTIカスタムパラメータを処理し，コンテナの制御を行うのが **LTIContainerSpawner**
+* コンテナ起動を制御するのが **start.sh** シェルスクリプト．
+
 - 追加参照 Wiki
-  - [**mod_lticontainer**](https://gitlab.nsl.tuis.ac.jp/iseki/mod_lticontainer/-/wikis/mod_lticontainer-(J))
-  - [**LTIContainerSpawner**](./LTIContainerSpawner)
+  - [**Moodle + JupyterHub**](https://github.com/jupyter-fumihax/lticontainerspawner/wiki/Moodle-&-JupyterHub-(J))
+  - [**mod_lticontainer**](https://github.com/moodle-fumihax/mod_lticontainer/wiki/mod_lticontainer-(J))
 
 <img src="https://github.com/moodle-fumihax/mod_lticontainer/assets/95947474/4e4348d6-5145-44a0-90d1-5a6f434862fc" width="65%">
 - 注) Moodle 4.1.5 よりコアから **xmlrpc機能が削除**されたので，現在は ltictr_proxyから Moodleへの通信は **REST**を使用している．
@@ -32,7 +37,7 @@
 ## インストール と起動
 ### インストール
 ```plaintext
-# git clone https://gitlab.nsl.tuis.ac.jp/iseki/lticontainerspawner.git
+# https://github.com/jupyter-fumihax/lticontainerspawner.git
 # cd lticontainerspawner
 # make install
 # vi /usr/local/etc/jupyterhub_lticontainer_config.py
@@ -99,13 +104,10 @@
   - (lms_grname)
   - (lms_option)
 
-
-* 各パラメータの詳細については [**mod_lticontainer**](https://gitlab.nsl.tuis.ac.jp/iseki/mod_lticontainer/-/wikis/mod_lticontainer-(J)) 参照
+* 各パラメータの詳細については [**mod_lticontainer**](https://github.com/moodle-fumihax/mod_lticontainer/wiki/mod_lticontainer-(J)) 参照
 
 ## コンテナイメージ
-
 ### start.sh
-
 - 使用できるコンテナイメージとして，最低限イメージの **/usr/local/bin** に **bin/start.sh** がコピーされている必要がある．
 
 #### Dockerfile 例
