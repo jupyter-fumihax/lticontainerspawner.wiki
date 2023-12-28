@@ -1,7 +1,7 @@
 ## Overview
 - Reverse proxy server to replace JupyterHub's [**configurable-http-proxy**](https://github.com/jupyterhub/configurable-http-proxy).
 - Can be used with [**configurable-http-proxy**](https://github.com/jupyterhub/configurable-http-proxy).
-- Required when using Charts function with [**mod_lticontainer**](https://gitlab.nsl.tuis.ac.jp/iseki/mod_lticontainer).
+- Required when using Charts function with [**mod_lticontainer**](https://github.com/moodle-fumihax/mod_lticontainer/wiki).
 ## Functions
 - It consists of **ltictr_api_server** for controlling communication routes, which is notified by JupyterHub, and **ltictr_proxy_server** for actually relaying communication and analyzing WebSocket data.
 - Normally, **ltictr_api_server** is invoked from **ltictr_proxy_server** as a child process.
