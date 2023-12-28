@@ -11,8 +11,8 @@
 * The **start.sh** shell script controls the container startup.
 
 - Additional Reference Wiki
+    - [**Moodle + JupyterHub**](https://github.com/jupyter-fumihax/lticontainerspawner/wiki/Moodle-&-JupyterHub)
     - [**mod_lticontainer**](https://github.com/moodle-fumihax/mod_lticontainer/wiki)
-    - [**LTIContainerSpawner**](https://github.com/jupyter-fumihax/lticontainerspawner/wiki/LTIContainerSpawner) 
 
 <img src="https://github.com/moodle-fumihax/mod_lticontainer/assets/95947474/4e4348d6-5145-44a0-90d1-5a6f434862fc" width="65%">
 
@@ -43,7 +43,7 @@
 ## Install and Execution
 ### Install 
 ```plaintext
-# git clone https://gitlab.nsl.tuis.ac.jp/iseki/lticontainerspawner.git
+# https://github.com/jupyter-fumihax/lticontainerspawner.git
 # cd lticontainerspawner
 # make install
 # vi /usr/local/etc/jupyterhub_lticontainer_config.py
@@ -108,7 +108,7 @@
 - Unused
     - (lms_grname)
     - (lms_option)
-* See [**mod_lticontainer**](https://gitlab.nsl.tuis.ac.jp/iseki/mod_lticontainer/-/wikis/mod_lticontainer) for details of each parameter.
+* See [**mod_lticontainer**](https://github.com/moodle-fumihax/mod_lticontainer/wiki) for details of each parameter.
 
 ## Available container images
 It is also possible to use a regular container image, but in that case, extensions will not be available.
