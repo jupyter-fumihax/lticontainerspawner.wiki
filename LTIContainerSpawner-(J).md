@@ -1,13 +1,12 @@
 ## 概要
-- **Moodle(LMS)** から **LTI**を利用して **JupyterHub** にSSOする際に，幾つかの **LTIカスタムパラメータ**を渡し**JupyterHub を制御する**．
-- さらに **JupyterHub** から**環境変数**を使用して，**コンテナ（Docker/Podman）を制御する**．
-- 追加参照 Wiki
-  - [**Moodle + JupyterHub**](https://github.com/jupyter-fumihax/lticontainerspawner/wiki/Moodle-&-JupyterHub-(J))
-  - [**mod_lticontainer**](https://github.com/moodle-fumihax/mod_lticontainer/wiki/mod_lticontainer-(J))
+* **Moodle(LMS)** から **LTI**を利用して **JupyterHub** にSSOする際に，幾つかの **LTIカスタムパラメータ**を渡し**JupyterHub を制御する**．
+* さらに **JupyterHub** から**環境変数**を使用して，**コンテナ（Docker/Podman）を制御する**．
+* 追加参照 Wiki
+  * [**Moodle + JupyterHub**](https://github.com/jupyter-fumihax/lticontainerspawner/wiki/Moodle-&-JupyterHub-(J))
+  * [**mod_lticontainer**](https://github.com/moodle-fumihax/mod_lticontainer/wiki/mod_lticontainer-(J))
 
 <img src="https://github.com/moodle-fumihax/mod_lticontainer/assets/95947474/4e4348d6-5145-44a0-90d1-5a6f434862fc" width="65%">
 - 注) Moodle 4.1.5 よりコアから **xmlrpc機能が削除**されたので，現在は ltictr_proxyから Moodleへの通信は **REST**を使用している．
-
 
 ## 機能
 - 以下の機能をコース内の外部ツール（LTI設定）毎に設定可能．（同じJupyterHubホストに対して複数同時設定が可能）
