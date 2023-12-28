@@ -2,7 +2,7 @@
 
 - JupyterHub の [**configurable-http-proxy**](https://github.com/jupyterhub/configurable-http-proxy) の代用となるリバースプロキシサーバ
 - [**configurable-http-proxy**](https://github.com/jupyterhub/configurable-http-proxy) との併用も可．
-- [**mod_lticontainer**](https://gitlab.nsl.tuis.ac.jp/iseki/mod_lticontainer) で Charts機能を使用する場合に必要．
+- [**mod_lticontainer**](https://github.com/moodle-fumihax/mod_lticontainer/wiki) で Charts機能を使用する場合に必要．
 
 ## 機能
 
