@@ -3,13 +3,13 @@
 - さらに **JupyterHub** から**環境変数**を使用して，**コンテナ（Docker/Podman）を制御する**．
 - これにより **LTI設定毎にJupyterHubを再起動させること無く，動的に設定（マウントするディレクトリや起動するJupyterコンテナイメージ）を変更することが可能となり，様々なJupyter環境を柔軟にユーザに提供することが可能となる．**
 
-* Moodle側で LTIカスタムパラメータの設定補助を行うモジュールが [**mod_lticontainer**](https://gitlab.nsl.tuis.ac.jp/iseki/mod_lticontainer)
-* JupyterHub側で LTIカスタムパラメータを処理し，コンテナの制御を行うのが [**LTIContainerSpawner**](https://gitlab.nsl.tuis.ac.jp/iseki/lticontainerspawner/)．
+* Moodle側で LTIカスタムパラメータの設定補助を行うモジュールが [**mod_lticontainer**](https://github.com/moodle-fumihax/mod_lticontainer)
+* JupyterHub側で LTIカスタムパラメータを処理し，コンテナの制御を行うのが [**LTIContainerSpawner**](https://github.com/jupyter-fumihax/lticontainerspawner)．
 * コンテナ起動を制御するのが **start.sh** シェルスクリプト．
 
 - 追加参照 Wiki
-  - [**mod_lticontainer**](https://gitlab.nsl.tuis.ac.jp/iseki/mod_lticontainer/-/wikis/mod_lticontainer-(J))
-  - [**LTIContainerSpawner**](./md/LTIContainerSpawner(J))
+  - [**mod_lticontainer**](https://github.com/moodle-fumihax/mod_lticontainer/wiki/mod_lticontainer-(J))
+  - [**LTIContainerSpawner**](https://github.com/jupyter-fumihax/lticontainerspawner/wiki/LTIContainerSpawner-(J))
 
 <img src="https://github.com/moodle-fumihax/mod_lticontainer/assets/95947474/4e4348d6-5145-44a0-90d1-5a6f434862fc" width="65%">
 - 注) Moodle 4.1.5 よりコアから **xmlrpc機能が削除**されたので，現在は ltictr_proxyから Moodleへの通信は **REST**を使用している．
