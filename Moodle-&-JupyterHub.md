@@ -243,7 +243,7 @@ It is also possible to use a regular container image, but in that case, extensio
     - Usage (from the console): ```!tocsv base_filename```
     - Example：```!tocsv 1-1.ipynb```
    
-### [Ltictr_Proxy](md/ltictr_proxy) (optional).
+### [Ltictr_Proxy](https://github.com/jupyter-fumihax/lticontainerspawner/wiki/Ltictr_Proxy) (optional).
 - Collects the user's learning status data.
 - Required when using Charts function with [**mod_lticontainer**](https://github.com/moodle-fumihax/mod_lticontainer).
 - Reverse proxy that replaces configurable-http-proxy on JupyterHub.
