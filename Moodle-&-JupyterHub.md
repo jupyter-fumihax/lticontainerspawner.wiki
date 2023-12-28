@@ -190,8 +190,8 @@ c.JupyterHub.services = [
 # systemctl start  jupyterhub.service
 ```
 
-### [mod_lticontainer](https://github.com/moodle-fumihax/mod_lticontainer/wiki) (Moodle module)
-- https://github.com/moodle-fumihax/mod_lticontainer
+### [mod_lticontainer](https://github.com/moodle-fumihax/mod_lticontainer) (Moodle module)
+- https://github.com/moodle-fumihax/mod_lticontainer/wiki
 
 ```
 # cd [Moodle Path]/mod
