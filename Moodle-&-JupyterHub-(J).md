@@ -229,7 +229,6 @@ adminユーザで Moodleにログインする
 一般の JupyterHub 用イメージも使用できるが，拡張機能は使用できない．
 
 #### GPU無し
-
 - www.nsl.tuis.ac.jp:5000/jupyterhub-ltictr/base-notebook (Python)
 - www.nsl.tuis.ac.jp:5000/jupyterhub-ltictr/singleuser (Python)
 - www.nsl.tuis.ac.jp:5000/jupyterhub-ltictr/scipy-notebook (Python+SciPy)
@@ -243,7 +242,6 @@ adminユーザで Moodleにログインする
 - www.nsl.tuis.ac.jp:5000/jupyterhub-ltictr/jupyterlab-broccoli (Blockly, XPython, JS, TS, Lua)
 
 #### GPU有
-
 - www.nsl.tuis.ac.jp:5000/jupyterhub-ltictr/base-notebook-gpu (Python)
 - www.nsl.tuis.ac.jp:5000/jupyterhub-ltictr/scipy-notebook-gpu (Python+SciPy)
 - www.nsl.tuis.ac.jp:5000/jupyterhub-ltictr/tensorflow-notebook-gpu (Python+Tensorflow)
@@ -274,6 +272,7 @@ adminユーザで Moodleにログインする
   - 例：`!tocsv 1-1.ipynb`
 
 ### [Ltictr_Proxy](https://github.com/jupyter-fumihax/lticontainerspawner/wiki/Ltictr_Proxy-(J)) (オプション)
+- [**LTIContainerSpawner**](https://github.com/jupyter-fumihax/lticontainerspawner) に同梱．
 - ユーザの学習状況のデータを収集する．
 - [**mod_lticontainer**](https://github.com/moodle-fumihax/mod_lticontainer) で Charts機能を使用する場合に必要．
 - JupyterHub の configurable-http-proxy の代わりとなるリバースプロキシ
