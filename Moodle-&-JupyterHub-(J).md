@@ -176,7 +176,7 @@ c.JupyterHub.services = [
 - 主に Linux + オンプレミス環境での使用を想定している．
 
 ### [**LTIContainerSpawner**](https://github.com/jupyter-fumihax/lticontainerspawner) （JupyterHub のSpawner モジュール）
-- https://github.com/moodle-fumihax/mod_lticontainer/wiki/mod_lticontainer-(J)
+- https://github.com/jupyter-fumihax/lticontainerspawner/wiki/LTIContainerSpawner-(J)
 
 #### インストール
 ```plaintext
