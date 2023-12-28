@@ -1,102 +1,134 @@
-### Feserver よりも [Ltictr_Proxy](md/Ltictr_Proxy(J)) を使用することをお勧めします．
-# Index
-[[_TOC_]]
-
-# Feserver (feplg_nbws.soモジュール)
-- subversionリポジトリ： svn co http://www.nsl.tuis.ac.jp/svn/linux/feserver/trunk feserver
 ## 概要
-- 本来は MITM 的動作を行う試験用ツール（TCP中継プログラム）．
-    - サーバとクライアントの間に入り，通信データを中継する．
-- 各種モジュールを読み込むことにより，中継する通信データに対して内容の確認や色々な処理が可能．
-#### モジュールの例
-- feplg_nop.so モジュール
-    - 何もしないで，通信データの中継のみを行うモジュール．
-- feplg_nbws.so モジュール
-    - Jupyter のWebSocket の通信を解析するモジュール．
+
+- JupyterHub の [**configurable-http-proxy**](https://github.com/jupyterhub/configurable-http-proxy) の代用となるリバースプロキシサーバ
+- [**configurable-http-proxy**](https://github.com/jupyterhub/configurable-http-proxy) との併用も可．
+- [**mod_lticontainer**](https://gitlab.nsl.tuis.ac.jp/iseki/mod_lticontainer) で Charts機能を使用する場合に必要．
+
 ## 機能
-#### feplg_nbws.so モジュール
-- Moodle と JupyterHub の中間に位置し，通信情報（主に WebSockt通信で**ユーザの学習状況に関するデータ**）を収集して XML-RPC で Moodle に渡すためのモジュール
-- ユーザから見ると，リバースプロキシのように見える．
-- 機能
-    - 通信の中継
-    - WebSocket 通信の解析．
-        - **ユーザの学習状況に関するデータを収集**．
-    - HTTP(S)通信の解析．
-    - Cookie の挿入．
-    - **収集したデータを Moodle へXML-RPC 通信で渡す**．（MoodleのWebサービスを使用）
-- データの可視化等は開発中．
 
-## インストールと起動
-#### 既に LTIContainerSpawner をインストール済みの場合
-```
-# vi /usr/local/etc/nbws.conf
-# vi /usr/lib/systemd/system/feserver.service
-# systemctl enable feserver.service
-# systemctl start  feserver.service
-```
+- JupyterHub から通知を受けて動作する通信経路制御のための **ltictr_api_server** と，実際に通信を中継して WebSocketデータを解析する **ltictr_proxy_server** から成る．
+- 通常は **ltictr_proxy_server** からチャイルドプロセスとして **ltictr_api_server** が起動される．
+  - **ltictr_proxy_server** と **ltictr_api_server** はそれぞれ独立に起動することも可能．
+- **ltictr_proxy_server** は単体で普通のWeb用リバースプロキシサーバとしても使用可能．
+- 機能詳細
+  - JupyterHub の通信経路制御に対応
+  - 通信の中継
+  - WebSocket 通信の解析．
+    - **ユーザの学習状況に関するデータを収集**．
+  - HTTP(S)通信の解析．
+  - Cookie の挿入．（Moodle のコース識別を行うため）
+  - **収集したデータを Moodle へ REST 通信で渡す**．（MoodleのWebサービスを使用）
 
-#### 手動でのインストールと起動
-##### 手動インストール
-- コンパイルには [JunkBox_Lib](https://www.nsl.tuis.ac.jp/xoops/modules/xpwiki/?JunkBox_Lib) が必要．
-```
-# svn co http://www.nsl.tuis.ac.jp/svn/linux/JunkBox_Lib/trunk JunkBox_Lib
-# cd JunkBox_Lib
-# ./config.sh
-# ./configure --enable-ssl
-# make
-# cd ..
-# svn co http://www.nsl.tuis.ac.jp/svn/linux/feserver/trunk feserver
-# cd feserver
-# make
-# vi nbsw.conf
+## コマンド引数
+
+#### ltictr_proxy_server
+
+```plaintext
+Usage... %s -p client_side_port [-c] [-h host_url[:port]] [-a [api_url:]port] [-u user] [-d] 
+                      [--noexecapi] [--chunked] [--conf config_file] 
+                      [--cert cert_file] [--key key_file] [--pid pid_file]
 ```
 
-##### 手動起動
+- **\-p** : Webブラウザの通信を受けるローカルサーバポート番号．必須．
+- **\-c** : Webブラウザに対してSSL/TLS接続になる．
+- **\-h** : WWWサーバを明示的に指定するためのURL．ltictr_api_server を使用する場合は省略可．
+- **\-a** : ltictr_api_server を指定するためのURL．ポート番号のみの場合，URL部分は [http://127.0.0.1](http://127.0.0.1) となる．
+- **\-u** : 実効ユーザ名．
+- **\-d** : デバッグモード．
+- **\-n**, **\--noexecapi** : ltictr_api_server を起動しない．
+- **\--chunked** : chunkデータをchunkデータとして扱う．通常動作では chunkデータは，一旦全部受信されてから転送される．
+- **\--conf** : 設定ファイルを指定する（**コマンドラインと競合する場合は，設定ファイル優先**）
+- **\--cert** : -c を指定した場合のサーバ証明書：PEM形式．設定ファイル内でも指定可能．
+  - デフォルトは /etc/pki/tls/certs/server.pem
+- **\--key** : -c を指定した場合のサーバの秘密鍵：PEM形式．設定ファイル内でも指定可能．
+  - デフォルトは /etc/pki/tls/private/key.pem
+- **\--pid** : pid ファイルを指定する．
+  - デフォルトは /var/run/ltictr_proxy.pid
+
+#### ltictr_api_server
+
+```plaintext
+Usage... %s -a [api_url:]port [-u user] [-d] 
+               [--conf config_file] [--cert cert_file] [--key key_file] [--apid pid_file] 
 ```
-# ./fesvr -h 172.22.1.75:8000 -p 9000 -m feplg_nbws.so -c -s --conf nbsw.conf
+
+- **\-a** : サーバポートのURL．必須．FQDNの部分は無視する．TLS通信を行う場合は https://:8001 のように記述する．
+- **\-u** : 実効ユーザ名．
+- **\-d** : デバッグモード．
+- **\--conf** : 設定ファイルを指定する（**コマンドラインと競合する場合は，設定ファイル優先**）
+- **\--cert** : -c を指定した場合のサーバ証明書：PEM形式．設定ファイル内でも指定可能．
+  - デフォルトは /etc/pki/tls/certs/server.pem
+- **\--key** : -c を指定した場合のサーバの秘密鍵：PEM形式．設定ファイル内でも指定可能．
+  - デフォルトは /etc/pki/tls/private/key.pem
+- **\--pid** : pid ファイルを指定する．
+  - デフォルトは /var/run/ltictr_proxy.pid
+
+## 起動
+
+#### systemd を使用する．
+
+```plaintext
+# vi /usr/local/etc/ltictr_proxy.conf
+# vi /usr/lib/systemd/system/ltictr_proxy.service
+# systemctl enable ltictr_proxy.service
+# systemctl start  ltictr_proxy.service
 ```
-- Usage... ./fesvr -h host_name[:port] -p port -m module_path [-s] [-c] [-i] [-u user] [-f pid_file] [-d]  [--conf config_file]  [--cert cert_file] [--key key_file]
-    - **-h** : サーバFQDN + ポート番号．サーバのポート番号を省略した場合は，ローカルポートの番号と同じになる．必須
-    - **-p** : ローカルポート番号．必須．
-    - **-m** : 処理モジュール．必須．
-    - **-u** : 実効ユーザ名．
-    - **-i** : デーモンモードを無効化．スーパデーモン経由で使用する場合に指定する．
-    - **-f** : pid ファイルを指定する．
-    - **-d** : デバッグモード．喧しモード．
-    - **-s** : サーバに対してSSL/TLS接続になる（fesrv はSSL/TLSクライアントとなる）．サーバ証明書の検証は行わない．
-    - **-c** : クライアントに対してSSL/TLS接続になる（fesrv はSSL/TLSサーバとなる）．
-    - **--conf** : 設定ファイル指定（**コマンドラインと共通する部分は，コマンドライン優先**）
-    - **--cert** : -c を指定した場合のサーバ証明書：PEM形式．設定ファイル内でも指定可能．  デフォルトは /etc/pki/tls/certs/server.pem
-    - **--key**  : -c を指定した場合のサーバの秘密鍵：PEM形式．設定ファイル内でも指定可能． デフォルトは /etc/pki/tls/private/key.pem
+
+#### 手動起動
+
+##### 1\. 通常の起動
+
+```plaintext
+# ltictr_proxy_server -p 8100 -c -a 8001 --conf /usr/local/etc/ltictr_proxy.conf
+# jupyterhub -f jupyterhub_XXX_config.py
+```
+
+##### 2\. ltictr_api_server と ltictr_proxy_server を別々に起動する場合
+
+```plaintext
+# ltictr_api_server -a 8001 --conf ./ltictr_proxy.conf
+# ltictr_proxy_server -p 8100 -c -a 8001 -n --conf /usr/local/etc/ltictr_proxy.conf
+# jupyterhub -f jupyterhub_XXX_config.py
+```
+
+##### 3\. configarable-http-proxy と併用する場合．または通常の Webリバースプロキシとして使用する場合
+
+```plaintext
+# ltictr_proxy_server -p 8100 -c -n -h http://202.26.150.55:8000 --conf /usr/local/etc/ltictr_proxy.conf
+# jupyterhub -f jupyterhub_XXX_config.py
+```
 
 ## 設定
-### feplg_nbws.so の 設定ファイル（nbws.conf）
-- ~~**Moodle_Host** = XML-RPC を行うホスト名（FQDNまたはIPアドレス）．~~
-    - ~~デフォルトは localhost~~
-    - LMS からの自動通知に変更 
-- ~~**Moodle_Port** = XML-RPC を行うホストのポート番号．~~
-    - ~~デフォルトは 80~~
-    - LMS からの自動通知に変更 
-- ~~**Moodle_TLS** = XML-RPC を行う際に HTTPS を使用するかどうか．~~
-    - ~~デフォルトは FALSE．~~
-    - LMS からの自動通知に変更 
-    - 注:HTTPS通信を行う場合，相手（Moodleホスト）のサーバ証明書は検証しない．
-- ~~**Moodle_Token** = Moodle から発行されたトークン．~~
-    - ~~下記参照（必須）~~
-    - LMS からの自動通知に変更
-- ~~Moodle_URL~~ **XmlRpc_Path** = XML-RPC を行うURLのディレクトリ情報．
-    - デフォルトは **/webservice/xmlrpc/server.php**
-- ~~Moodle_DBAns~~ **XmlRpc_Response** = XML-RPC を行った場合の返答を表示するかどうか．
-    - デバッグ用．デフォルトは **FALSE**
-- ~~Moodle_Service~~ **XmlRpc_Service** = XML-RPC のサービス名．
-    - デフォルトから変更する必要はない．変更すると動かなくなる．デバッグ用．
-    - デフォルトは **mod_lticontainer_write_nbdata**
-- ~~Moodle_HTTP~~ **XmlRpc_HTTPver** = XML-RPC を行う際の HTTPのプロトコルバージョン．
-    - 1.1 か 1.0 を指定．多分 1.1 で問題ない．デフォルトは 1.1
 
-##### モジュール共通の設定
-- **Fesvr_Server_Cert** = Feserver 本体用の設定．HTTPS通信を行う場合のサーバ証明書（PEM形式）
-    - デフォルトは /etc/pki/tls/certs/server.pem
-- **Fesvr_Private_Key** = Feserver 本体用の設定．HTTPS通信を行う場合の秘密鍵ファイル（PEM形式）
-    - デフォルトは /etc/pki/tls/private/key.pem
+### LTIContainerSpawner の設定
 
+- 上記 **手動起動** で，**1, 2の場合**，JupyterHubで自動的に configurable-http-proxy が起動しないようにしなければならない．
+- LTIContainerSpawner の設定ファイル（lticontainerspawner_config.py）
+
+```plaintext
+proxy_should_start  = False                     # ltictr_proxy を使用
+#proxy_should_start  = True                      # configurable-http-proxy を使用
+proxy_cleanup       = True
+proxy_api_url       = 'http://localhost:8001'
+proxy_api_token     = "ABCDEFG"                 # 下記 LTICTR_API_Token と同じにする
+```
+
+### 設定ファイル (/usr/local/etc/ltictr_proxy.conf）
+- **Rest_Path** = RESTサービスプログラムへのパス.
+    - 通常はデフォルトから変更する必要はない．
+    - デフォルトは **/webservice/rest/server.php**
+- **Rest_Service** = RESTサービス名 
+    - 通常はデフォルトから変更する必要はない．
+    - デフォルトは **mod_lticontainer_write_nblogs**
+- **Rest_HTTPver** = HTTP のプロトコルバージョン．1.1 または 1.0 を指定．
+    - デフォルトは 1.1
+- **Rest_Response** = FALSE/TRUE． デバック用．Moodleからの XMLレスポンスを標準エラー出力に表示する．
+  - デフォルトは **FALSE**
+- **LTICTR_PID_File** = ltictr_proxy_server の pidファイル．
+- **LTICTR_API_PID_File** = ltictr_api_server の pidファイル．
+- **LTICTR_API_Token** = APIサーバの接続用トークン．任意の文字列．
+  - **lticontainerspawner_config.py** の **proxy_api_token** と同じ値にする．
+- **LTICTR_Server_Cert** = HTTPS通信を行う場合のサーバ証明書（PEM形式）
+  - デフォルトは /etc/pki/tls/certs/server.pem
+- **LTICTR_Private_Key** = HTTPS通信を行う場合の秘密鍵ファイル（PEM形式）
+  - デフォルトは /etc/pki/tls/private/key.pem
