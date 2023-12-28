@@ -3,13 +3,13 @@
 - In addition, use environment variables from **JupyterHub** to **control containers** of Docker/Podman.
 -  This makes it possible to dynamically change the configuration (mounted directory or launched Jupyter container image) **without restarting the JupyterHub for each LTI configuration, and to provide users with various Jupyter environments flexibly**.
 
-* The module that assists in setting LTI custom parameters on the Moodle side is [**mod_lticontainer**](https://gitlab.nsl.tuis.ac.jp/iseki/mod_lticontainer)
-    * The name of **mod_ltids** has been changed to [**mod_lticontainer**](https://gitlab.nsl.tuis.ac.jp/iseki/mod_lticontainer) with the official release.
-* [**LTIContainerSpawner**](https://gitlab.nsl.tuis.ac.jp/iseki/lticontainerspawner/) is to process LTI custom parameters on the JupyterHub side and to control the container
+* The module that assists in setting LTI custom parameters on the Moodle side is [**mod_lticontainer**](https://github.com/moodle-fumihax/mod_lticontainer/wiki)
+    * The name of **mod_ltids** has been changed to [**mod_lticontainer**](https://github.com/moodle-fumihax/mod_lticontainer/wiki) with the official release.
+* [**LTIContainerSpawner**](https://github.com/jupyter-fumihax/lticontainerspawner/wiki) is to process LTI custom parameters on the JupyterHub side and to control the container
 * The **start.sh** shell script controls the container startup.
 
 - Additional Reference Wiki
-    - [**mod_lticontainer**](https://gitlab.nsl.tuis.ac.jp/iseki/mod_lticontainer/-/wikis/mod_lticontainer)
+    - [**mod_lticontainer**](https://github.com/moodle-fumihax/mod_lticontainer/wiki)
     -  [**LTIContainerSpawner**](md/LTIContainerSpawner) 
 
 <img src="https://github.com/moodle-fumihax/mod_lticontainer/assets/95947474/4e4348d6-5145-44a0-90d1-5a6f434862fc" width="65%">
@@ -151,11 +151,11 @@ c.JupyterHub.services = [
 - It is intended to be used mainly in a Linux + on-premise environment.
 
 #### [**LTIContainerSpawner**](md/LTIContainerSpawner) (Spawne module on JupyterHub)
-- https://gitlab.nsl.tuis.ac.jp/iseki/lticontainerspawner
+- https://github.com/moodle-fumihax/mod_lticontainer/wiki
 
 ##### Install
 ```plaintext
-# git clone https://gitlab.nsl.tuis.ac.jp/iseki/lticontainerspawner.git
+# https://github.com/jupyter-fumihax/lticontainerspawner.git
 # cd lticontainerspawner
 # make install 
 ```
@@ -170,6 +170,8 @@ c.JupyterHub.services = [
   * /usr/lib/systemd/system/podman.socket  (Podman Socket startup files)
   * /usr/local/bin/ltictr_proxy_server
   * /usr/local/bin/ltictr_api_server
+  * /usr/local/bin/unlock_podman_containers
+
 
 ##### Configurations
 ```plaintext
@@ -187,12 +189,12 @@ c.JupyterHub.services = [
 # systemctl start  jupyterhub.service
 ```
 
-### [mod_lticontainer](https://gitlab.nsl.tuis.ac.jp/iseki/mod_lticontainer/-/wikis/mod_lticontainer) (Moodle module)
-- https://gitlab.nsl.tuis.ac.jp/iseki/mod_lticontainer
+### [mod_lticontainer](https://github.com/moodle-fumihax/mod_lticontainer/wiki) (Moodle module)
+- https://github.com/moodle-fumihax/mod_lticontainer
 
 ```
 # cd [Moodle Path]/mod
-# git clone https://gitlab.nsl.tuis.ac.jp/iseki/mod_lticontainer.git
+# git clone https://github.com/moodle-fumihax/mod_lticontainer.git
 # mv mod_lticontainer lticontainer
 # chown -R [Effective user of the www server].[Effective group of the www server] lticontainer
 Log in to Moodle as admin user
@@ -242,7 +244,7 @@ It is also possible to use a regular container image, but in that case, extensio
    
 ### [Ltictr_Proxy](md/ltictr_proxy) (optional).
 - Collects the user's learning status data.
-- Required when using Charts function with [**mod_lticontainer**](https://gitlab.nsl.tuis.ac.jp/iseki/mod_lticontainer).
+- Required when using Charts function with [**mod_lticontainer**](https://github.com/moodle-fumihax/mod_lticontainer).
 - Reverse proxy that replaces configurable-http-proxy on JupyterHub.
 - Can be used in conjunction with configurable-http-proxy.
 - It sits between Moodle and JupyterHub, parses the WebSocket data, and throws the data to Moodle in the form of ~~XML-RPC~~ REST.
