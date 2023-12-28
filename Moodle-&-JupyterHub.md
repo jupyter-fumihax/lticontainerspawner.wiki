@@ -146,15 +146,15 @@ c.JupyterHub.services = [
 ]
 ```
 ----------------
-### Our expansions (additional features)
+## Our expansions (additional features)
 - See the link for details.
 - It is not intended to be used on MS Windows. It has not been tested.
 - It is intended to be used mainly in a Linux + on-premise environment.
 
-#### [**LTIContainerSpawner**](https://github.com/jupyter-fumihax/lticontainerspawner) (Spawne module on JupyterHub)
+### [**LTIContainerSpawner**](https://github.com/jupyter-fumihax/lticontainerspawner) (Spawne module on JupyterHub)
 - https://github.com/moodle-fumihax/mod_lticontainer/wiki
 
-##### Install
+#### Install
 ```plaintext
 # https://github.com/jupyter-fumihax/lticontainerspawner.git
 # cd lticontainerspawner
@@ -174,7 +174,7 @@ c.JupyterHub.services = [
   * /usr/local/bin/unlock_podman_containers
 
 
-##### Configurations
+#### Configurations
 ```plaintext
 # vi /usr/local/etc/jupyterhub_lticontainer_config.py
    Set the minimum my_ip_addr, ltiauth_consumer_key, ltiauth_secret_key, 
@@ -184,7 +184,7 @@ c.JupyterHub.services = [
 # systemctl enable jupyterhub.service
 ```
 
-##### Execution
+#### Execution
 
 ```plaintext
 # systemctl start  jupyterhub.service
