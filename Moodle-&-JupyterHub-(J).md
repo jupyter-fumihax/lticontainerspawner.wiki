@@ -252,7 +252,7 @@ adminユーザで Moodleにログインする
 #### ダウンロード例
 
 ```plaintext
-# docker pull docker.io/fumihax/jupyterhub-ltictr/singleuser    
+# docker pull docker.io/fumihax/jupyterhub-ltictr.singleuser      
 ```
 
 ### 拡張コマンド（各イメージで以下のコマンドが使用できる）
