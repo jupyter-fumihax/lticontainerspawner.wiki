@@ -225,7 +225,7 @@ It is also possible to use a regular container image, but in that case, extensio
 
 #### Download example
 ```plaintext
-# docker pull docker.io/fumihax/jupyterhub-ltictr/singleuser   
+# docker pull docker.io/fumihax/jupyterhub-ltictr.singleuser  
 ```
 
 ### Extended commands (the following commands can be used in the above images).
