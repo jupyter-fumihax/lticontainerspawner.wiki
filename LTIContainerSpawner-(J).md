@@ -139,7 +139,7 @@ RUN  chmod a+rx /usr/local/bin/start.sh
 #### ダウンロード例
 
 ```plaintext
-# docker pull www.nsl.tuis.ac.jp:5000/jupyterhub-ltictr/singleuser   
+# docker pull docker.io/fumihax/jupyterhub-ltictr.singleuser   
 ```
 ## サポート機能
 ### ユーザ用
