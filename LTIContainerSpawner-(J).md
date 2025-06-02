@@ -117,24 +117,24 @@ RUN  chmod a+rx /usr/local/bin/start.sh
 一般の JupyterHub 用イメージも使用できるが，拡張機能は動作しない．
 
 #### GPU無し
+- docker.io/fumihax/jupyterhub-ltictr.base-notebook  (Python)
+- docker.io/fumihax/jupyterhub-ltictr.singleuser   (Python+etc.)
+- docker.io/fumihax/jupyterhub-ltictr.scipy-notebook  (Python+SciPy)
+- docker.io/fumihax/jupyterhub-ltictr.tensorflow-notebook  (Python+Tensorflow)
+- docker.io/fumihax/jupyterhub-ltictr.datascience-notebook  (Python, Julia, R)
+- docker.io/fumihax/jupyterhub-ltictr.swift-tensorflow  (Python, Swift)
+- docker.io/fumihax/jupyterhub-ltictr.xeus-cling  (Python, C, C++) 
+- docker.io/fumihax/jupyterhub-ltictr.java-notebook  (Python, Java, JS)
+- docker.io/fumihax/jupyterhub-ltictr.php-notebook  (Python, PHP, JS)
+- docker.io/fumihax/jupyterhub-ltictr.vhtec-notebook  (Python, C++, JS, PHP)
+- docker.io/fumihax/jupyterhub-ltictr.jupyterlab-broccoli-tensorflow  (Blockly, XPython, JS, TS, Lua, +Tensorflow)
+- docker.io/fumihax/jupyterhub-ltictr.jupyterlab-broccoli  (Blockly, XPython, JS, TS, Lua)
 
-- www.nsl.tuis.ac.jp:5000/jupyterhub-ltictr/base-notebook (Python)
-- www.nsl.tuis.ac.jp:5000/jupyterhub-ltictr/singleuser (Python)
-- www.nsl.tuis.ac.jp:5000/jupyterhub-ltictr/scipy-notebook (Python+SciPy)
-- www.nsl.tuis.ac.jp:5000/jupyterhub-ltictr/tensorflow-notebook (Python+Tensorflow)
-- www.nsl.tuis.ac.jp:5000/jupyterhub-ltictr/datascience-notebook (Python, Julia, R)
-- www.nsl.tuis.ac.jp:5000/jupyterhub-ltictr/vhtec-notebook (Python, C++, JS, PHP)
-- www.nsl.tuis.ac.jp:5000/jupyterhub-ltictr/xeus-cling (Python, C, C++)
-- www.nsl.tuis.ac.jp:5000/jupyterhub-ltictr/java-notebook (Python, Java, JS)
-- www.nsl.tuis.ac.jp:5000/jupyterhub-ltictr/php-notebookdokc (Python, PHP, JS)
-- www.nsl.tuis.ac.jp:5000/jupyterhub-ltictr/swift-tensorflow (Python, Swift)
-- www.nsl.tuis.ac.jp:5000/jupyterhub-ltictr/jupyterlab-broccoli (Blockly, XPython, JS, TS, Lua)
 
 #### GPU有
-
-- www.nsl.tuis.ac.jp:5000/jupyterhub-ltictr/base-notebook-gpu (Python)
-- www.nsl.tuis.ac.jp:5000/jupyterhub-ltictr/scipy-notebook-gpu (Python+SciPy)
-- www.nsl.tuis.ac.jp:5000/jupyterhub-ltictr/tensorflow-notebook-gpu (Python+Tensorflow)
+- docker.io/fumihax/jupyterhub-ltictr.tensorflow-notebook-gpu  (Python)
+- docker.io/fumihax/jupyterhub-ltictr.scipy-notebook-gpu  (Python+SciPy)
+- docker.io/fumihax/jupyterhub-ltictr.base-notebook-gpu  (Python+Tensorflow)
 
 #### ダウンロード例
 
