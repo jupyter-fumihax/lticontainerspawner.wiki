@@ -203,29 +203,29 @@ Log in to Moodle as admin user
 ### Available container images
 It is also possible to use a regular container image, but in that case, extensions will not be available.
 #### no GPU
-- docker.io/fumihax/jupyterhub-ltictr.base-notebook (Python)
-- docker.io/fumihax/jupyterhub-ltictr.singleuser  (Python+etc.)
-- docker.io/fumihax/jupyterhub-ltictr.scipy-notebook  (Python+SciPy)
-- docker.io/fumihax/jupyterhub-ltictr.tensorflow-notebook (Python+Tensorflow)
-- docker.io/fumihax/jupyterhub-ltictr.datascience-notebook (Python, Julia, R)
-- docker.io/fumihax/jupyterhub-ltictr.swift-tensorflow (Python, Swift)
-- docker.io/fumihax/jupyterhub-ltictr.xeus-cling (Python, C, C++) 
-- docker.io/fumihax/jupyterhub-ltictr.java-notebook (Python, Java, JS)
-- docker.io/fumihax/jupyterhub-ltictr.php-notebook (Python, PHP, JS)
-- docker.io/fumihax/jupyterhub-ltictr.vhtec-notebook (Python, C++, JS, PHP)
-- docker.io/fumihax/jupyterhub-ltictr.jupyterlab-broccoli-tensorflow (Blockly, XPython, JS, TS, Lua, +Tensorflow)
-- docker.io/fumihax/jupyterhub-ltictr.jupyterlab-broccoli (Blockly, XPython, JS, TS, Lua)
+- ghcr.io/jupyter-fumihax/jupyterhub-ltictr.base-notebook (Python)
+- ghcr.io/jupyter-fumihax/jupyterhub-ltictr.singleuser  (Python+etc.)
+- ghcr.io/jupyter-fumihax/jupyterhub-ltictr.scipy-notebook  (Python+SciPy)
+- ghcr.io/jupyter-fumihax/jupyterhub-ltictr.tensorflow-notebook (Python+Tensorflow)
+- ghcr.io/jupyter-fumihax/jupyterhub-ltictr.datascience-notebook (Python, Julia, R)
+- ghcr.io/jupyter-fumihax/jupyterhub-ltictr.swift-tensorflow (Python, Swift)
+- ghcr.io/jupyter-fumihax/jupyterhub-ltictr.xeus-cling (Python, C, C++) 
+- ghcr.io/jupyter-fumihax/jupyterhub-ltictr.java-notebook (Python, Java, JS)
+- ghcr.io/jupyter-fumihax/jupyterhub-ltictr.php-notebook (Python, PHP, JS)
+- ghcr.io/jupyter-fumihax/jupyterhub-ltictr.vhtec-notebook (Python, C++, JS, PHP)
+- ghcr.io/jupyter-fumihax/jupyterhub-ltictr.jupyterlab-broccoli-tensorflow (Blockly, XPython, JS, TS, Lua, +Tensorflow)
+- ghcr.io/jupyter-fumihax/jupyterhub-ltictr.jupyterlab-broccoli (Blockly, XPython, JS, TS, Lua)
 
 
 #### with GPU
-- docker.io/fumihax/jupyterhub-ltictr.tensorflow-notebook-gpu (Python)
-- docker.io/fumihax/jupyterhub-ltictr.scipy-notebook-gpu (Python+SciPy)
-- docker.io/fumihax/jupyterhub-ltictr.base-notebook-gpu (Python+Tensorflow)
+- ghcr.io/jupyter-fumihax/jupyterhub-ltictr.tensorflow-notebook-gpu (Python)
+- ghcr.io/jupyter-fumihax/jupyterhub-ltictr.scipy-notebook-gpu (Python+SciPy)
+- ghcr.io/jupyter-fumihax/jupyterhub-ltictr.base-notebook-gpu (Python+Tensorflow)
 
 
 #### Download example
 ```plaintext
-# docker pull docker.io/fumihax/jupyterhub-ltictr.singleuser  
+# docker pull ghcr.io/jupyter-fumihax/jupyterhub-ltictr.singleuser  
 ```
 
 ### Extended commands (the following commands can be used in the above images).
